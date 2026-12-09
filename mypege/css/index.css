@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: lavenderblush;
+}
+
+h2 {
+    margin: 0 0 24px;
+    padding: 12px;
+    color: rgb(0, 0, 174);
+    background-color: aliceblue;
+    font-size: clamp(24px, 4vw, 30px);
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.mycafe,
+.mytabi {
+    display: flex;
+    flex: 1 1 320px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1 / 1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: center;
+    font-size: clamp(18px, 2.5vw, 20px);
+    color: white;
+}
+
+.mycafe {
+    background-image: url("../image/cafe.png");
+    text-shadow: 0 0 5px darkgreen, 0 0 15px darkgreen;
+}
+
+.mytabi {
+    background-image: url("../image/house.png");
+    text-shadow: 0 0 5px red, 0 0 15px red;
+}
+
+.mycafe p,
+.mytabi p {
+    margin: 0;
+}
+
+/* マウス操作ができる端末だけホバーで画像を切り替える */
+@media (hover: hover) {
+    .mycafe,
+    .mytabi {
+        transition: filter 0.3s ease;
+    }
+
+    .mycafe:hover {
+        background-image: url("../image/cafe2.png");
+    }
+
+    .mytabi:hover {
+        background-image: url("../image/mel.png");
+    }
+}
+
+/* スマートフォン */
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        margin-bottom: 16px;
+    }
+
+    .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .mycafe,
+    .mytabi {
+        flex: none;
+        width: 100%;
+        max-width: 600px;
+    }
+}
